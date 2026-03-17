@@ -1,0 +1,7 @@
+apiVersion: nvidia.com/v1alpha1
+kind: DeviceRepair
+metadata:
+  name: test
+spec:
+  deviceID: "GPU-89903890-4152-7b56-2a23-37c38d70b579"
+  deviceType: "nvidia.com/gpu"

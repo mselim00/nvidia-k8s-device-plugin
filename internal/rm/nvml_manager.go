@@ -90,9 +90,9 @@ func (r *nvmlResourceManager) GetDevicePaths(ids []string) []string {
 	return append(paths, r.Devices().Subset(ids).GetPaths()...)
 }
 
-// CheckHealth performs health checks on a set of devices, writing to the 'unhealthy' channel with any unhealthy devices
-func (r *nvmlResourceManager) CheckHealth(stop <-chan interface{}, unhealthy chan<- *Device) error {
-	return r.checkHealth(stop, r.devices, unhealthy)
+// CheckHealth performs health checks on a set of devices, writing to the 'healthChan` any change in device health
+func (r *nvmlResourceManager) CheckHealth(stop <-chan interface{}, healthChan chan<- *Device) error {
+	return r.checkHealth(stop, r.devices, healthChan)
 }
 
 // getPreferredAllocation runs an allocation algorithm over the inputs.
